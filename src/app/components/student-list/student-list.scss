@@ -1,0 +1,77 @@
+.student-list-container {
+  padding: 20px;
+}
+
+mat-card {
+  margin: 20px auto;
+  max-width: 90%;
+}
+mat-card-header {
+  margin-top: 10px;
+}
+.mat-card-header__buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+.button-add__student,
+.button-add__curriculums {
+  margin-top: 10px;
+  width: 150px;
+  cursor: pointer;
+}
+table {
+  width: 100%;
+  margin-top: 20px;
+}
+.button-actions {
+  display: flex;
+  flex-direction: row;
+  justify-items: center;
+  align-items: center;
+  justify-content: end;
+  height: 60px;
+  gap: 10px;
+
+}
+.button-edit,
+.button-delete,
+.button-add__subjects {
+  cursor: pointer;
+  width: 100px;
+  padding: 5px 10px;
+  border: 1px solid black;
+  background-color: rgb(240, 240, 240);
+  border-radius: 6px;
+  font-size: 12px;
+  text-align: center;
+}
+.button-add__subjects {
+  cursor: pointer;
+  width: 140px;
+  padding: 5px 10px;
+  border: 1px solid black;
+  background-color: rgb(240, 240, 240);
+  border-radius: 6px;
+  font-size: 12px;
+  text-align: center;
+}
+.button-edit__text,
+.button-delete__text {
+  cursor: pointer;
+  width: 80px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.button-add-subjects__text {
+  cursor: pointer;
+  width: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.center-header,
+.center-text {
+  text-align: center;
+}

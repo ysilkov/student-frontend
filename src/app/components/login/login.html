@@ -1,0 +1,23 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-header>
+      <mat-card-title>Вхід до системи</mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="fill">
+          <mat-label>Логін</mat-label>
+          <input matInput formControlName="username" required>
+        </mat-form-field>
+        <mat-form-field appearance="fill">
+          <mat-label>Пароль</mat-label>
+          <input matInput type="password" formControlName="password" required>
+        </mat-form-field>
+        <button mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid || loading">Увійти</button>
+      </form>
+    </mat-card-content>
+    <mat-card-footer>
+      <p>Ще не маєте облікового запису? <a class="register-button" routerLink="/register">Зареєструватися</a></p>
+    </mat-card-footer>
+  </mat-card>
+</div>

@@ -1,0 +1,15 @@
+<mat-toolbar color="primary">
+  <div class="navigate-buttons">
+ <button class="navigate-buttons__students" routerLink="/students">Список студентів</button>
+
+  <button class="navigate-buttons__dashboard" mat-button routerLink="/dashboard">Панель управління</button>
+  
+  </div>
+ 
+  <button class="navigate-buttons__logout" mat-button (click)="logout()" >Вийти</button>
+
+</mat-toolbar>
+
+<div class="content">
+  <router-outlet></router-outlet>
+</div>
