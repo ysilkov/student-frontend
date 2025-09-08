@@ -1,0 +1,26 @@
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  -moz-appearance: textfield;
+}
+.curriculum-button__cancel,
+.curriculum-button__add {
+  cursor: pointer;
+  width: 90px;
+  padding: 0px 10px;
+  border: 1px solid black;
+  background-color: rgb(240, 240, 240);
+  border-radius: 6px;
+  font-size: 12px;
+  text-align: center;
+  color: black;
+}
+.curriculum-button__cancel:hover,
+.curriculum-button__add:hover {
+  background-color: rgb(228, 228, 228);
+  transition: all 0.3s ease-in-out;
+}

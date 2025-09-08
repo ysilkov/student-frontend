@@ -1,7 +1,7 @@
 // src/app/components/student-subject-form/student-subject-form.component.ts
 import { Component, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators, ReactiveFormsModule } from '@angular/forms';
-import { ActivatedRoute, Router, RouterModule } from '@angular/router';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -40,12 +40,11 @@ export class StudentSubjectForm implements OnInit {
   loading = false;
 
   subjects: Subject[] = [];
-  displayedColumns: string[] = ['name', 'lectures', 'practices', 'labs', 'countSemestr', 'actions'];
+  displayedColumns: string[] = ['name', 'lectures', 'practices', 'labs', 'actions'];
 
   constructor(
     private fb: FormBuilder,
     private route: ActivatedRoute,
-    private router: Router,
     private snackBar: MatSnackBar,
     private subjectService: SubjectService
   ) {
@@ -56,7 +55,6 @@ export class StudentSubjectForm implements OnInit {
       lecturesVolume: ['', [Validators.required, Validators.min(0)]],
       practicesVolume: ['', [Validators.required, Validators.min(0)]],
       labsVolume: ['', [Validators.required, Validators.min(0)]],
-      countSemestr: ['', [Validators.required, Validators.min(0)]],
     });
   }
 
@@ -89,42 +87,53 @@ export class StudentSubjectForm implements OnInit {
 
     this.loading = true;
     const newSubject = { ...this.subjectForm.value };
-    if (!Number.isNaN(Number(newSubject.labsVolume)) !== false && !Number.isNaN(Number(newSubject.practicesVolume)) !==false &&
-      !Number.isNaN(Number(newSubject.countSemestr)) !== false && !Number.isNaN(Number(newSubject.lecturesVolume)) !==false
+    if (
+      !Number.isNaN(Number(newSubject.labsVolume)) !== false &&
+      !Number.isNaN(Number(newSubject.practicesVolume)) !== false &&
+      !Number.isNaN(Number(newSubject.lecturesVolume)) !== false
     ) {
       this.subjectService.addSubject(newSubject).subscribe(
         () => {
           this.snackBar.open('Предмет успішно додано!', 'Закрити', { duration: 3000 });
-          this.subjectForm.reset({ lecturesVolume: '', practicesVolume: '', labsVolume: '' });
+          this.subjectForm.reset({
+            idStudent: this.studentId,
+            lecturesVolume: '',
+            practicesVolume: '',
+            labsVolume: '',
+          });
           this.loading = false;
-          this.loadSubjects(); 
+          this.loadSubjects();
         },
         (error) => {
           this.loading = false;
           this.snackBar.open(`Помилка додавання предмета. `, 'Закрити', { duration: 3000 });
         }
       );
-    }else{
+    } else {
       this.snackBar.open(`Введені не години.`, 'Закрити', { duration: 3000 });
     }
   }
 
   onEdit(subject: Subject): void {
     this.isEditMode = true;
-    this.subjectId = subject.idStudent!;
+    this.subjectId = this.studentId;
     this.subjectForm.patchValue({
       name: subject.name,
       subjectId: subject._id,
       lecturesVolume: subject.lecturesHours,
       practicesVolume: subject.practiceHours,
       labsVolume: subject.labHours,
-      countSemestr: subject.countSemestr,
     });
   }
-  exit():void{
-  this.isEditMode = false;
-  this.subjectForm.reset();
- }
+  exit(): void {
+    this.isEditMode = false;
+    this.subjectForm.reset({
+      idStudent: this.studentId,
+      lecturesVolume: '',
+      practicesVolume: '',
+      labsVolume: '',
+    });
+  }
   onUpdate(): void {
     if (this.subjectForm.invalid || !this.subjectId) {
       this.snackBar.open('Будь ласка, заповніть усі поля коректно.', 'Закрити', { duration: 3000 });
@@ -138,7 +147,12 @@ export class StudentSubjectForm implements OnInit {
         this.snackBar.open('Предмет успішно оновлено!', 'Закрити', { duration: 3000 });
         this.isEditMode = false;
         this.subjectId = null;
-        this.subjectForm.reset({ lecturesVolume: '', practicesVolume: '', labsVolume: '' });
+        this.subjectForm.reset({
+          idStudent: this.studentId,
+          lecturesVolume: '',
+          practicesVolume: '',
+          labsVolume: '',
+        });
         this.loading = false;
         this.loadSubjects();
       },

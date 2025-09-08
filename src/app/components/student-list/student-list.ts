@@ -13,20 +13,35 @@ import { Dashboard } from '../dashboard/dashboard';
 
 @Component({
   selector: 'app-student-list',
-  imports: [MatIconModule, MatTableModule, MatCardModule, MatFormFieldModule, MatInputModule, RouterModule, Dashboard],
+  imports: [
+    MatIconModule,
+    MatTableModule,
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    RouterModule,
+    Dashboard,
+  ],
   templateUrl: './student-list.html',
-  styleUrls: ['./student-list.scss']
+  styleUrls: ['./student-list.scss'],
 })
 export class StudentList implements OnInit {
   public students: Student[] = [];
-  displayedColumns: string[] = ['lastName', 'firstName', 'middleName', 'address', 'phone', 'actions'];
+  displayedColumns: string[] = [
+    'lastName',
+    'firstName',
+    'middleName',
+    'address',
+    'phone',
+    'actions',
+  ];
   dataSource = new MatTableDataSource<Student>();
 
   constructor(
     private studentService: StudentService,
     private router: Router,
     private snackBar: MatSnackBar
-  ) { }
+  ) {}
 
   ngOnInit(): void {
     this.getStudents();
@@ -46,7 +61,7 @@ export class StudentList implements OnInit {
   }
 
   editStudent(id: string): void {
-    this.router.navigate(['/students/edit', id]); 
+    this.router.navigate(['/students/edit', id]);
   }
 
   deleteStudent(id: string): void {

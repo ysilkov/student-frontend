@@ -17,9 +17,21 @@ export interface Subject {
   lecturesHours: number;
   practiceHours: number;
   labHours: number;
-  countSemestr: number;
 }
-export interface Login{
+export interface Enrollment {
+  _id: string;
+  createdAt: string;
+  updatedAt: string;
+  finalGrade: number | null;
+  student: Student;
+  subject: Subject;
+  __v: number;
+}
+export interface Login {
   login: string;
   password: string;
+}
+export interface Grade extends Subject {
+  finalGrade: number | null;
+  subjectName: string;
 }

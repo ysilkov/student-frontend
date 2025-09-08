@@ -8,13 +8,20 @@ import { AuthService } from '../../services/auth/auth';
 
 @Component({
   selector: 'app-dashboard',
-  imports: [RouterOutlet, CommonModule, MatToolbarModule, MatButtonModule, MatIconModule, RouterModule],
+  imports: [
+    RouterOutlet,
+    CommonModule,
+    MatToolbarModule,
+    MatButtonModule,
+    MatIconModule,
+    RouterModule,
+  ],
   templateUrl: './dashboard.html',
-  styleUrl: './dashboard.scss'
+  styleUrl: './dashboard.scss',
 })
 export class Dashboard {
-constructor(public authService: AuthService, private router: Router) {}
-   logout(): void {
+  constructor(public authService: AuthService, private router: Router) {}
+  logout(): void {
     this.authService.logout();
     this.router.navigate(['/login']);
   }

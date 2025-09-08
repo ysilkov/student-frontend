@@ -1,0 +1,94 @@
+<app-dashboard></app-dashboard>
+<div class="curriculum-container">
+  <mat-card>
+    <mat-card-header>
+      <mat-card-title><h3>Навчальний план</h3></mat-card-title>
+    </mat-card-header>
+    <mat-card-content>
+      <div *ngIf="loading">Завантаження даних...</div>
+      <div *ngIf="!loading && curriculumData.data.length === 0">
+        Немає даних про навчальний план.
+      </div>
+      <mat-form-field appearance="outline" class="search-input-block__form">
+        <mat-label class="search-input-label__form">Пошук</mat-label>
+        <input
+          matInput
+          (keyup)="applyFilter($event)"
+          class="search-input__form"
+          placeholder="Введіть текст для пошуку"
+        />
+      </mat-form-field>
+
+      <div class="table-container">
+        <table
+          mat-table
+          [dataSource]="curriculumData"
+          matSort
+          class="mat-elevation-z8"
+          *ngIf="!loading && curriculumData.data.length > 0"
+        >
+          <ng-container matColumnDef="studentName">
+            <th mat-header-cell *matHeaderCellDef class="center-header">Студент</th>
+            <td mat-cell *matCellDef="let element" class="center-text">
+              {{ element.studentName }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="address">
+            <th mat-header-cell *matHeaderCellDef class="center-header">Електрона пошта</th>
+            <td mat-cell *matCellDef="let element" class="center-text">{{ element.address }}</td>
+          </ng-container>
+          <ng-container matColumnDef="phone">
+            <th mat-header-cell *matHeaderCellDef class="center-header">Телефон</th>
+            <td mat-cell *matCellDef="let element" class="center-text">{{ element.phone }}</td>
+          </ng-container>
+          <ng-container matColumnDef="subjectName">
+            <th mat-header-cell *matHeaderCellDef class="center-header">Предмет</th>
+            <td mat-cell *matCellDef="let element" class="center-text">
+              {{ element.subjectName }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="lectures">
+            <th mat-header-cell *matHeaderCellDef class="center-header">Лекції</th>
+            <td mat-cell *matCellDef="let element" class="center-text">
+              {{ element.lecturesHours }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="practices">
+            <th mat-header-cell *matHeaderCellDef class="center-header">Практичні</th>
+            <td mat-cell *matCellDef="let element" class="center-text">
+              {{ element.practiceHours }}
+            </td>
+          </ng-container>
+          <ng-container matColumnDef="labs">
+            <th mat-header-cell *matHeaderCellDef class="center-header">Лабораторні</th>
+            <td mat-cell *matCellDef="let element" class="center-text">{{ element.labHours }}</td>
+          </ng-container>
+
+          <ng-container matColumnDef="grade">
+            <th mat-header-cell *matHeaderCellDef class="center-header">Оцінка</th>
+            <td mat-cell *matCellDef="let element" class="center-text">
+              {{ element.finalGrade || 'Немає' }}
+            </td>
+          </ng-container>
+
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef class="center-header">Дії</th>
+            <td mat-cell *matCellDef="let element">
+              <button
+                mat-icon-button
+                color="primary"
+                (click)="setGrade(element)"
+                class="curriculum-button__edit"
+              >
+                Редагувати оцінку
+              </button>
+            </td>
+          </ng-container>
+
+          <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+        </table>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

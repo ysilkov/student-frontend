@@ -38,7 +38,6 @@ export class StudentService {
       headers: this.getHeaders(),
     });
   }
-
   deleteStudent(id: string): Observable<any> {
     return this.http.delete(`${this.apiUrl}/${id}`, { headers: this.getHeaders() });
   }
