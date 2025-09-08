@@ -37,10 +37,10 @@ mat-card-footer {
   text-align: center;
   margin-top: 20px;
 }
-.mat-mdc-card-content>:last-child:not(.mat-mdc-card-footer) {
-    margin-bottom: 0;
-    text-align: center;
+.mat-mdc-card-content > :last-child:not(.mat-mdc-card-footer) {
+  margin-bottom: 0;
+  text-align: center;
 }
 .register-button:hover {
-    color: blue;
+  color: blue;
 }

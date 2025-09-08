@@ -7,17 +7,27 @@
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
         <mat-form-field appearance="fill">
           <mat-label>Логін</mat-label>
-          <input matInput formControlName="username" required>
+          <input matInput formControlName="username" required />
         </mat-form-field>
         <mat-form-field appearance="fill">
           <mat-label>Пароль</mat-label>
-          <input matInput type="password" formControlName="password" required>
+          <input matInput type="password" formControlName="password" required />
         </mat-form-field>
-        <button mat-raised-button color="primary" type="submit" [disabled]="loginForm.invalid || loading">Увійти</button>
+        <button
+          mat-raised-button
+          color="primary"
+          type="submit"
+          [disabled]="loginForm.invalid || loading"
+        >
+          Увійти
+        </button>
       </form>
     </mat-card-content>
     <mat-card-footer>
-      <p>Ще не маєте облікового запису? <a class="register-button" routerLink="/register">Зареєструватися</a></p>
+      <p>
+        Ще не маєте облікового запису?
+        <a class="register-button" routerLink="/register">Зареєструватися</a>
+      </p>
     </mat-card-footer>
   </mat-card>
 </div>

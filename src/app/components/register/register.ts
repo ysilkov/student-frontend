@@ -51,7 +51,7 @@ export class Register implements OnInit {
       (error) => {
         this.loading = false;
         this.snackBar.open('Помилка реєстрації: ' + error.error.message, 'Закрити', {
-          duration: 5000
+          duration: 5000,
         });
       }
     );

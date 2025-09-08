@@ -8,12 +8,15 @@ mat-toolbar {
   height: 70px;
   padding: 0 7%;
 }
-.navigate-buttons{
-   display: flex;
-   flex-direction: row;
-   gap: 15px;
+.navigate-buttons {
+  display: flex;
+  flex-direction: row;
+  gap: 15px;
 }
-.navigate-buttons__students, .navigate-buttons__dashboard, .navigate-buttons__curriculums, .navigate-buttons__logout {
+.navigate-buttons__students,
+.navigate-buttons__dashboard,
+.navigate-buttons__curriculums,
+.navigate-buttons__logout {
   transition: all 0.3s ease-in-out;
   cursor: pointer;
   padding: 10px 20px;
@@ -21,9 +24,12 @@ mat-toolbar {
   font-size: 14px;
   font-weight: bold;
   border: 2px solid black;
-   background-color: rgb(240, 240, 240);
+  background-color: rgb(240, 240, 240);
 }
-.navigate-buttons__students:hover, .navigate-buttons__dashboard:hover, .navigate-buttons__curriculums:hover, .navigate-buttons__logout:hover {
+.navigate-buttons__students:hover,
+.navigate-buttons__dashboard:hover,
+.navigate-buttons__curriculums:hover,
+.navigate-buttons__logout:hover {
   background-color: #d8d9da;
   box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
 }

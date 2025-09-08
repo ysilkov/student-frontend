@@ -7,15 +7,20 @@ import { StudentService } from '../../services/student/student';
 import { MatCardModule } from '@angular/material/card';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { first } from 'rxjs';
 import { Dashboard } from '../dashboard/dashboard';
-
 
 @Component({
   selector: 'app-student-form',
-  imports:[MatCardModule, MatFormFieldModule, MatInputModule, ReactiveFormsModule, RouterModule, Dashboard],
+  imports: [
+    MatCardModule,
+    MatFormFieldModule,
+    MatInputModule,
+    ReactiveFormsModule,
+    RouterModule,
+    Dashboard,
+  ],
   templateUrl: './student-form.html',
-  styleUrls: ['./student-form.scss']
+  styleUrls: ['./student-form.scss'],
 })
 export class StudentForm implements OnInit {
   studentForm: FormGroup;
@@ -35,12 +40,12 @@ export class StudentForm implements OnInit {
       lastName: ['', Validators.required],
       middleName: ['', Validators.required],
       address: ['', [Validators.required, Validators.email]],
-      phone: [null, [Validators.required, Validators.min(1)]]
+      phone: [null, [Validators.required, Validators.min(1)]],
     });
   }
 
   ngOnInit(): void {
-    this.route.paramMap.subscribe(params => {
+    this.route.paramMap.subscribe((params) => {
       const id = params.get('id');
       if (id) {
         this.isEditMode = true;

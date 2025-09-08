@@ -10,11 +10,10 @@ import { isPlatformBrowser } from '@angular/common';
 })
 export class AuthService {
   private apiUrl = 'http://localhost:3000/api/auth';
-private _isLoggedIn = new BehaviorSubject<boolean | null>(null);
-  public isLoggedIn$ = this._isLoggedIn.asObservable();
+  private _isLoggedIn = new BehaviorSubject<boolean | null>(null);
+  public isLoggedIn$ = this._isLoggedIn.asObservable();
 
-  constructor(private http: HttpClient, @Inject(PLATFORM_ID) private platformId: Object) {
-  }
+  constructor(private http: HttpClient, @Inject(PLATFORM_ID) private platformId: Object) {}
 
   register(credentials: Login): Observable<any> {
     return this.http.post(`${this.apiUrl}/register`, credentials);
@@ -37,11 +36,10 @@ private _isLoggedIn = new BehaviorSubject<boolean | null>(null);
     return null;
   }
 
- isLoggedIn(): boolean {
+  isLoggedIn(): boolean {
     if (isPlatformBrowser(this.platformId)) {
       return !!this.getToken();
     }
-    // Return false on the server
     return false;
   }
 

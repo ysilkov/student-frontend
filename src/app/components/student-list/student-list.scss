@@ -32,7 +32,6 @@ table {
   justify-content: end;
   height: 60px;
   gap: 10px;
-
 }
 .button-edit,
 .button-delete,
@@ -74,4 +73,8 @@ table {
 .center-header,
 .center-text {
   text-align: center;
+}
+
+.center-header {
+  font-weight: bold;
 }
